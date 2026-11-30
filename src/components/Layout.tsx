@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import navLogo from '../assets/mauna-only-transparent.png'
 import logoTextLight from '../assets/mauna-digital-black.png'
@@ -139,6 +140,7 @@ export function Layout() {
       </nav>
 
       <Outlet />
+      <Analytics />
 
       <footer className="footer">
         <div className="container">
