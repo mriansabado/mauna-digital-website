@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { WEB3FORMS_ACCESS_KEY } from '../constants/site'
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -13,13 +14,7 @@ export function ContactForm() {
 
     const form = event.currentTarget
     const formData = new FormData(form)
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
-
-    if (!accessKey) {
-      setStatus('error')
-      setErrorMessage('Form is not configured yet. Please email or call instead.')
-      return
-    }
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY
 
     formData.append('access_key', accessKey)
     formData.append('subject', 'New message from Mauna Digital website')
